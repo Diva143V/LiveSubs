@@ -18,20 +18,20 @@
             <Separator Margin="0,5,0,5" />
             <TextBlock Margin="0,0,0,3">
                 <Run FontWeight="SemiBold" Text="Repository:" />
-                <Hyperlink NavigateUri="https://github.com/SakiRinn/LiveSubs" RequestNavigate="Hyperlink_RequestNavigate">
-                    <Run Text="https://github.com/SakiRinn/LiveSubs" />
+                <Hyperlink NavigateUri="https://github.com/Diva143V/LiveSubs" RequestNavigate="Hyperlink_RequestNavigate">
+                    <Run Text="https://github.com/Diva143V/LiveSubs" />
                 </Hyperlink>
             </TextBlock>
             <TextBlock Margin="0,0,0,3">
                 <Run FontWeight="SemiBold" Text="Wiki:" />
-                <Hyperlink NavigateUri="https://github.com/SakiRinn/LiveSubs/wiki" RequestNavigate="Hyperlink_RequestNavigate">
-                    <Run x:Name="Wiki" Text="https://github.com/SakiRinn/LiveSubs/wiki" />
+                <Hyperlink NavigateUri="https://github.com/Diva143V/LiveSubs/wiki" RequestNavigate="Hyperlink_RequestNavigate">
+                    <Run x:Name="Wiki" Text="https://github.com/Diva143V/LiveSubs/wiki" />
                 </Hyperlink>
             </TextBlock>
             <TextBlock Margin="0,0,0,3">
                 <Run FontWeight="SemiBold" Text="Maintainer:" />
-                <Hyperlink NavigateUri="https://github.com/SakiRinn" RequestNavigate="Hyperlink_RequestNavigate">
-                    <Run Text="@SakiRinn" />
+                <Hyperlink NavigateUri="https://github.com/Diva143V" RequestNavigate="Hyperlink_RequestNavigate">
+                    <Run Text="@Diva143V" />
                 </Hyperlink>
                 <Run Text="(Author) and" />
                 <Hyperlink NavigateUri="https://github.com/A-nony-mous" RequestNavigate="Hyperlink_RequestNavigate">
@@ -40,7 +40,7 @@
             </TextBlock>
             <TextBlock>
                 <Run FontWeight="SemiBold" Text="Version:" />
-                <Hyperlink NavigateUri="https://github.com/SakiRinn/LiveSubs/releases" RequestNavigate="Hyperlink_RequestNavigate">
+                <Hyperlink NavigateUri="https://github.com/Diva143V/LiveSubs/releases" RequestNavigate="Hyperlink_RequestNavigate">
                     <Run x:Name="Version" Text="1.1.1.1" />
                 </Hyperlink>
             </TextBlock>

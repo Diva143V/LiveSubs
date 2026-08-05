@@ -5,9 +5,9 @@ namespace LiveSubs.utils
 {
     public static class UpdateUtil
     {
-        public const string GitHubRepoUrl = "https://github.com/SakiRinn/LiveSubs";
-        public const string GitHubReleasesUrl = "https://github.com/SakiRinn/LiveSubs/releases";
-        public const string GitHubLatestReleaseApi = "https://api.github.com/repos/SakiRinn/LiveSubs/releases/latest";
+        public const string GitHubRepoUrl = "https://github.com/Diva143V/LiveSubs";
+        public const string GitHubReleasesUrl = "https://github.com/Diva143V/LiveSubs/releases";
+        public const string GitHubLatestReleaseApi = "https://api.github.com/repos/Diva143V/LiveSubs/releases/latest";
 
         public static async Task<string> GetLatestVersion()
         {

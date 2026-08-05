@@ -60,8 +60,8 @@
                 <Run Text="&#x0A;The program has automatically navigated to the setting page and opened Windows LiveCaptions." />
                 <Run Text="After completing the configuration, you can switch back to the main page and enjoy real-time audio translation.&#x0A;" />
                 <Run Text="&#x0A;For more details, visit our wiki: " />
-                <Hyperlink NavigateUri="https://github.com/SakiRinn/LiveSubs/wiki" RequestNavigate="Hyperlink_RequestNavigate">
-                    https://github.com/SakiRinn/LiveSubs/wiki
+                <Hyperlink NavigateUri="https://github.com/Diva143V/LiveSubs/wiki" RequestNavigate="Hyperlink_RequestNavigate">
+                    https://github.com/Diva143V/LiveSubs/wiki
                 </Hyperlink>
                 <Run FontWeight="Bold" Text="&#x0A;&#x0A;Tip:" />
                 <Run Text="To change the" />
