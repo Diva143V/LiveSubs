@@ -1,8 +1,8 @@
-using System.Net.Http;
+﻿using System.Net.Http;
 using System.Text.Json;
-using LIveSubs.utils;
+using LiveSubs.utils;
 
-namespace LIveSubs.apis
+namespace LiveSubs.apis
 {
     /// <summary>
     /// Servicio para obtener listas de modelos desde APIs compatibles (LMStudio, Ollama, etc.)

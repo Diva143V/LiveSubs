@@ -1,36 +1,20 @@
-<Page
-    x:Class="LIveSubs.CaptionPage"
+﻿<Page
+    x:Class="LiveSubs.CaptionPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="clr-namespace:LIveSubs"
+    xmlns:local="clr-namespace:LiveSubs"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     Title="CaptionPage"
     JournalEntry.KeepAlive="True"
     mc:Ignorable="d">
 
-    <Page.Resources>
-        <!-- Fade-in animation for caption text updates -->
-        <Storyboard x:Key="FadeInStoryboard">
-            <DoubleAnimation
-                Storyboard.TargetProperty="Opacity"
-                From="0.4"
-                To="1.0"
-                Duration="0:0:0.3">
-                <DoubleAnimation.EasingFunction>
-                    <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-            </DoubleAnimation>
-        </Storyboard>
-    </Page.Resources>
-
     <Grid Margin="5,5,15,5">
         <Grid.RowDefinitions>
             <RowDefinition x:Name="OriginalCaption_Row" Height="Auto" />
             <RowDefinition x:Name="TranslatedCaption_Row" Height="Auto" />
             <RowDefinition x:Name="CaptionLogCard_Row" Height="Auto" />
-            <RowDefinition x:Name="StatusBar_Row" Height="Auto" />
         </Grid.RowDefinitions>
         <Grid.Resources>
             <Style x:Key="CaptionBlockStyle" TargetType="TextBlock">
@@ -42,7 +26,8 @@
         <ui:Card
             Grid.Row="0"
             Padding="8"
-            VerticalAlignment="Stretch">
+            VerticalAlignment="Stretch"
+            PreviewMouseWheel="OriginalCard_PreviewMouseWheel">
             <TextBlock
                 x:Name="OriginalCaption"
                 Background="Transparent"
@@ -50,14 +35,8 @@
                 FontSize="15"
                 MouseLeftButtonDown="TextBlock_MouseLeftButtonDown"
                 Style="{StaticResource CaptionBlockStyle}"
-                Text="{Binding DisplayOriginalCaption, UpdateSourceTrigger=PropertyChanged, NotifyOnTargetUpdated=True}"
-                ToolTip="Click To Copy">
-                <TextBlock.Triggers>
-                    <EventTrigger RoutedEvent="Binding.TargetUpdated">
-                        <BeginStoryboard Storyboard="{StaticResource FadeInStoryboard}" />
-                    </EventTrigger>
-                </TextBlock.Triggers>
-            </TextBlock>
+                Text="{Binding DisplayOriginalCaption, UpdateSourceTrigger=PropertyChanged}"
+                ToolTip="Click to Copy, Ctrl+Scroll to Resize Font" />
         </ui:Card>
 
         <ui:Card
@@ -65,7 +44,8 @@
             MinHeight="43"
             Margin="0,3,0,0"
             Padding="8"
-            VerticalAlignment="Stretch">
+            VerticalAlignment="Stretch"
+            PreviewMouseWheel="TranslatedCard_PreviewMouseWheel">
             <TextBlock
                 x:Name="TranslatedCaption"
                 Background="Transparent"
@@ -73,14 +53,8 @@
                 FontSize="18"
                 MouseLeftButtonDown="TextBlock_MouseLeftButtonDown"
                 Style="{StaticResource CaptionBlockStyle}"
-                Text="{Binding DisplayTranslatedCaption, UpdateSourceTrigger=PropertyChanged, NotifyOnTargetUpdated=True}"
-                ToolTip="Click To Copy">
-                <TextBlock.Triggers>
-                    <EventTrigger RoutedEvent="Binding.TargetUpdated">
-                        <BeginStoryboard Storyboard="{StaticResource FadeInStoryboard}" />
-                    </EventTrigger>
-                </TextBlock.Triggers>
-            </TextBlock>
+                Text="{Binding DisplayTranslatedCaption, UpdateSourceTrigger=PropertyChanged}"
+                ToolTip="Click to Copy, Ctrl+Scroll to Resize Font" />
         </ui:Card>
 
         <ui:Card
@@ -145,41 +119,5 @@
             </ItemsControl>
         </ui:Card>
 
-        <!-- Status Bar -->
-        <Border
-            x:Name="StatusBar"
-            Grid.Row="3"
-            Margin="0,2,0,0"
-            Padding="8,4,8,4"
-            Background="Transparent"
-            CornerRadius="4"
-            Opacity="0.7">
-            <Grid>
-                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-                    <Ellipse
-                        x:Name="StatusIndicator"
-                        Width="8"
-                        Height="8"
-                        Margin="0,0,6,0"
-                        Fill="#4CAF50"
-                        VerticalAlignment="Center" />
-                    <TextBlock
-                        x:Name="StatusApiName"
-                        VerticalAlignment="Center"
-                        FontSize="11"
-                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                        Text="Google" />
-                </StackPanel>
-                <TextBlock
-                    x:Name="StatusLatency"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Center"
-                    FontSize="11"
-                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                    Text="" />
-            </Grid>
-        </Border>
-
     </Grid>
 </Page>
-

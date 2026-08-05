@@ -1,16 +1,14 @@
-using System.Diagnostics;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Wpf.Ui.Appearance;
 
-using LIveSubs.apis;
-using LIveSubs.models;
-using LIveSubs.utils;
+using LiveSubs.models;
+using LiveSubs.utils;
 using Wpf.Ui.Controls;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public partial class SettingPage : Page
     {
@@ -80,44 +78,6 @@ namespace LIveSubs
                 SettingWindow = new SettingWindow();
                 SettingWindow.Closed += (sender, args) => SettingWindow = null;
                 SettingWindow.Show();
-            }
-        }
-
-        private async void TestConnectionButton_Click(object sender, RoutedEventArgs e)
-        {
-            TestButtonText.Text = "Testing...";
-            TestConnectionButton.IsEnabled = false;
-
-            try
-            {
-                var sw = Stopwatch.StartNew();
-                var translateFunc = TranslateAPI.TranslateFunction;
-                string result = await translateFunc("Hello", System.Threading.CancellationToken.None);
-                sw.Stop();
-
-                if (result.Contains("[ERROR]"))
-                {
-                    SnackbarHost.Show("Test Failed",
-                        result.Replace("[ERROR] ", ""),
-                        SnackbarType.Error, 400, 3);
-                }
-                else
-                {
-                    SnackbarHost.Show("Test Passed ✓",
-                        $"Result: \"{result}\"  •  Latency: {sw.ElapsedMilliseconds}ms",
-                        SnackbarType.Success, 400, 3);
-                }
-            }
-            catch (System.Exception ex)
-            {
-                SnackbarHost.Show("Test Failed",
-                    $"Error: {ex.Message}",
-                    SnackbarType.Error, 400, 3);
-            }
-            finally
-            {
-                TestButtonText.Text = "Test";
-                TestConnectionButton.IsEnabled = true;
             }
         }
 

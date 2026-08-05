@@ -1,12 +1,12 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using System.Globalization;
 using Microsoft.Data.Sqlite;
 using CsvHelper;
 
-using LIveSubs.models;
+using LiveSubs.models;
 
-namespace LIveSubs.utils
+namespace LiveSubs.utils
 {
     public static class SQLiteHistoryLogger
     {
@@ -14,7 +14,11 @@ namespace LIveSubs.utils
 
         private static SqliteConnection _sharedConnection;
         private static readonly object _connectionLock = new object();
-        private static bool _initialized;
+
+        static SQLiteHistoryLogger()
+        {
+            InitializeDatabase();
+        }
 
         private static void InitializeDatabase()
         {
@@ -32,24 +36,6 @@ namespace LIveSubs.utils
             {
                 command.ExecuteNonQuery();
             }
-        }
-
-        /// <summary>
-        /// Lazily initialize the database, respecting the user's setting.
-        /// Returns true if history should be used, false if disabled.
-        /// </summary>
-        private static bool EnsureInitialized()
-        {
-            if (_initialized)
-                return true;
-
-            // If settings are not loaded yet or user disabled history, skip DB creation.
-            if (Translator.Setting != null && !Translator.Setting.EnableTranslationHistory)
-                return false;
-
-            InitializeDatabase();
-            _initialized = true;
-            return true;
         }
 
         private static SqliteConnection GetConnection()
@@ -82,9 +68,6 @@ namespace LIveSubs.utils
         public static async Task LogTranslation(string sourceText, string translatedText,
             string targetLanguage, string apiUsed, CancellationToken token = default)
         {
-            if (!EnsureInitialized())
-                return;
-
             string insertQuery = @"
                 INSERT INTO TranslationHistory (Timestamp, SourceText, TranslatedText, TargetLanguage, ApiUsed)
                 VALUES (@Timestamp, @SourceText, @TranslatedText, @TargetLanguage, @ApiUsed)";
@@ -103,9 +86,6 @@ namespace LIveSubs.utils
         public static async Task<(List<TranslationHistoryEntry>, int)> LoadHistoryAsync(
             int page, int maxRow, string searchText, CancellationToken token = default)
         {
-            if (!EnsureInitialized())
-                return (new List<TranslationHistoryEntry>(), 1);
-
             var history = new List<TranslationHistoryEntry>();
             int totalCount = 0;
             using (var command = new SqliteCommand(@"
@@ -167,9 +147,6 @@ namespace LIveSubs.utils
 
         public static async Task ClearHistory(CancellationToken token = default)
         {
-            if (!EnsureInitialized())
-                return;
-
             string selectQuery = "DELETE FROM TranslationHistory; DELETE FROM sqlite_sequence WHERE NAME='TranslationHistory'";
             using (var command = new SqliteCommand(selectQuery, GetConnection()))
             {
@@ -179,9 +156,6 @@ namespace LIveSubs.utils
 
         public static async Task<string> LoadLastSourceText(CancellationToken token = default)
         {
-            if (!EnsureInitialized())
-                return string.Empty;
-
             string selectQuery = @"
                 SELECT SourceText
                 FROM TranslationHistory
@@ -200,9 +174,6 @@ namespace LIveSubs.utils
 
         public static async Task<TranslationHistoryEntry?> LoadLastTranslation(CancellationToken token = default)
         {
-            if (!EnsureInitialized())
-                return null;
-
             string selectQuery = @"
                 SELECT Timestamp, SourceText, TranslatedText, TargetLanguage, ApiUsed
                 FROM TranslationHistory
@@ -232,9 +203,6 @@ namespace LIveSubs.utils
 
         public static async Task DeleteLastTranslation(CancellationToken token = default)
         {
-            if (!EnsureInitialized())
-                return;
-
             using (var command = new SqliteCommand(@"
                 DELETE FROM TranslationHistory
                 WHERE Id IN (SELECT Id FROM TranslationHistory ORDER BY Id DESC LIMIT 1)",
@@ -246,9 +214,6 @@ namespace LIveSubs.utils
 
         public static async Task ExportToCSV(string filePath, CancellationToken token = default)
         {
-            if (!EnsureInitialized())
-                return;
-
             var history = new List<TranslationHistoryEntry>();
 
             string selectQuery = @"

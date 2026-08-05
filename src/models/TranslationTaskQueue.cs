@@ -1,4 +1,4 @@
-namespace LIveSubs.models
+﻿namespace LiveSubs.models
 {
     public class TranslationTaskQueue
     {

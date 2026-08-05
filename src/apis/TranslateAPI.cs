@@ -1,14 +1,14 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Security.Cryptography;
 
-using LIveSubs.models;
-using LIveSubs.utils;
+using LiveSubs.models;
+using LiveSubs.utils;
 
-namespace LIveSubs.apis
+namespace LiveSubs.apis
 {
     public static class TranslateAPI
     {
@@ -79,6 +79,9 @@ namespace LIveSubs.apis
                 }
             }
 
+            client.DefaultRequestHeaders.Clear();
+            client.DefaultRequestHeaders.Add("Authorization", $"Bearer {config.ApiKey}");
+
             HttpResponseMessage response;
             try
             {
@@ -89,15 +92,11 @@ namespace LIveSubs.apis
                     string jsonContent = JsonSerializer.Serialize(requestData, requestData.GetType());
                     var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-                    var request = new HttpRequestMessage(HttpMethod.Post, TextUtil.NormalizeUrl(config.ApiUrl));
-                    request.Content = content;
-                    request.Headers.Add("Authorization", $"Bearer {config.ApiKey}");
-
-                    response = await client.SendAsync(request, token);
+                    response = await client.PostAsync(TextUtil.NormalizeUrl(config.ApiUrl), content, token);
                     if (response.StatusCode != HttpStatusCode.BadRequest &&
                         response.StatusCode != HttpStatusCode.UnprocessableEntity)
                         break;
-                    await Task.Delay(15, token);
+                    Thread.Sleep(15);
 
                     openai_fallback_index++;
                     if (openai_fallback_index >= LLMRequestDataFactory.FallbackCount)
@@ -158,19 +157,17 @@ namespace LIveSubs.apis
                     ]);
                 }
             }
-
+            
             var requestData = LLMRequestDataFactory.Create("Ollama", config.ModelName, messages, config.Temperature);
-
+            requestData.keep_alive = config.keep_alive;
             string jsonContent = JsonSerializer.Serialize(requestData, requestData.GetType());
             var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-            var request = new HttpRequestMessage(HttpMethod.Post, apiUrl);
-            request.Content = content;
+            client.DefaultRequestHeaders.Clear();
 
             HttpResponseMessage response;
             try
             {
-                response = await client.SendAsync(request, token);
+                response = await client.PostAsync(apiUrl, content, token);
             }
             catch (OperationCanceledException ex)
             {
@@ -314,15 +311,13 @@ namespace LIveSubs.apis
 
             string jsonContent = JsonSerializer.Serialize(requestData, requestData.GetType());
             var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-            var request = new HttpRequestMessage(HttpMethod.Post, apiUrl);
-            request.Content = content;
-            request.Headers.Add("Authorization", $"Bearer {config?.ApiKey}");
+            client.DefaultRequestHeaders.Clear();
+            client.DefaultRequestHeaders.Add("Authorization", $"Bearer {config?.ApiKey}");
 
             HttpResponseMessage response;
             try
             {
-                response = await client.SendAsync(request, token);
+                response = await client.PostAsync(apiUrl, content, token);
             }
             catch (OperationCanceledException ex)
             {
@@ -458,14 +453,13 @@ namespace LIveSubs.apis
             string jsonContent = JsonSerializer.Serialize(requestData);
             var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-            var request = new HttpRequestMessage(HttpMethod.Post, apiUrl);
-            request.Content = content;
-            request.Headers.Add("Authorization", $"DeepL-Auth-Key {config?.ApiKey}");
+            client.DefaultRequestHeaders.Clear();
+            client.DefaultRequestHeaders.Add("Authorization", $"DeepL-Auth-Key {config?.ApiKey}");
 
             HttpResponseMessage response;
             try
             {
-                response = await client.SendAsync(request, token);
+                response = await client.PostAsync(apiUrl, content, token);
             }
             catch (OperationCanceledException ex)
             {
@@ -503,13 +497,9 @@ namespace LIveSubs.apis
                 Translator.Setting.TargetLanguage, out var langValue) ? langValue : Translator.Setting.TargetLanguage;
 
             string salt = DateTime.Now.Millisecond.ToString();
-            string sign;
-            using (var md5 = MD5.Create())
-            {
-                sign = BitConverter.ToString(
-                    md5.ComputeHash(
-                        Encoding.UTF8.GetBytes($"{config.AppKey}{text}{salt}{config.AppSecret}"))).Replace("-", "").ToLower();
-            }
+            string sign = BitConverter.ToString(
+                MD5.Create().ComputeHash(
+                    Encoding.UTF8.GetBytes($"{config.AppKey}{text}{salt}{config.AppSecret}"))).Replace("-", "").ToLower();
 
             var parameters = new Dictionary<string, string>
             {
@@ -522,14 +512,12 @@ namespace LIveSubs.apis
             };
 
             var content = new FormUrlEncodedContent(parameters);
-
-            var request = new HttpRequestMessage(HttpMethod.Post, config.ApiUrl);
-            request.Content = content;
+            client.DefaultRequestHeaders.Clear();
 
             HttpResponseMessage response;
             try
             {
-                response = await client.SendAsync(request, token);
+                response = await client.PostAsync(config.ApiUrl, content, token);
             }
             catch (OperationCanceledException ex)
             {
@@ -577,14 +565,13 @@ namespace LIveSubs.apis
             string jsonContent = JsonSerializer.Serialize(requestData);
             var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-            var request = new HttpRequestMessage(HttpMethod.Post, apiUrl);
-            request.Content = content;
-            request.Headers.Add("Authorization", $"Bearer {config?.ApiKey}");
+            client.DefaultRequestHeaders.Clear();
+            client.DefaultRequestHeaders.Add("Authorization", $"Bearer {config?.ApiKey}");
 
             HttpResponseMessage response;
             try
             {
-                response = await client.SendAsync(request, token);
+                response = await client.PostAsync(apiUrl, content, token);
             }
             catch (OperationCanceledException ex)
             {
@@ -615,13 +602,9 @@ namespace LIveSubs.apis
                 Translator.Setting.TargetLanguage, out var langValue) ? langValue : Translator.Setting.TargetLanguage;
 
             string salt = DateTime.Now.Millisecond.ToString();
-            string sign;
-            using (var md5 = MD5.Create())
-            {
-                sign = BitConverter.ToString(
-                    md5.ComputeHash(
-                        Encoding.UTF8.GetBytes($"{config.AppId}{text}{salt}{config.AppSecret}"))).Replace("-", "").ToLower();
-            }
+            string sign = BitConverter.ToString(
+                MD5.Create().ComputeHash(
+                    Encoding.UTF8.GetBytes($"{config.AppId}{text}{salt}{config.AppSecret}"))).Replace("-", "").ToLower();
 
             var parameters = new Dictionary<string, string>
             {
@@ -634,14 +617,12 @@ namespace LIveSubs.apis
             };
 
             var content = new FormUrlEncodedContent(parameters);
-
-            var request = new HttpRequestMessage(HttpMethod.Post, config.ApiUrl);
-            request.Content = content;
+            client.DefaultRequestHeaders.Clear();
 
             HttpResponseMessage response;
             try
             {
-                response = await client.SendAsync(request, token);
+                response = await client.PostAsync(config.ApiUrl, content, token);
             }
             catch (OperationCanceledException ex)
             {
@@ -690,13 +671,12 @@ namespace LIveSubs.apis
             string jsonContent = JsonSerializer.Serialize(requestData);
             var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-            var request = new HttpRequestMessage(HttpMethod.Post, apiUrl);
-            request.Content = content;
+            client.DefaultRequestHeaders.Clear();
 
             HttpResponseMessage response;
             try
             {
-                response = await client.SendAsync(request, token);
+                response = await client.PostAsync(apiUrl, content, token);
             }
             catch (OperationCanceledException ex)
             {
@@ -736,7 +716,7 @@ namespace LIveSubs.apis
                 string key = reader.GetString();
                 reader.Read();
 
-                var configType = Type.GetType($"LIveSubs.models.{key}Config");
+                var configType = Type.GetType($"LiveSubs.models.{key}Config");
                 TranslateAPIConfig config;
 
                 if (reader.TokenType == JsonTokenType.StartArray)
@@ -774,7 +754,7 @@ namespace LIveSubs.apis
             foreach (var kvp in value)
             {
                 writer.WritePropertyName(kvp.Key);
-                var configType = Type.GetType($"LIveSubs.models.{kvp.Key}Config");
+                var configType = Type.GetType($"LiveSubs.models.{kvp.Key}Config");
 
                 if (kvp.Value is IEnumerable<TranslateAPIConfig> configList)
                 {

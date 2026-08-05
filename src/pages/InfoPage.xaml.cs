@@ -1,10 +1,10 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Reflection;
 using System.Windows.Controls;
 using System.Windows.Navigation;
 using Wpf.Ui.Appearance;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public partial class InfoPage : Page
     {

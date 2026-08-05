@@ -1,9 +1,9 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using System.Windows;
 
-using LIveSubs.models;
+using LiveSubs.models;
 
-namespace LIveSubs.utils
+namespace LiveSubs.utils
 {
     public static class WindowHandler
     {

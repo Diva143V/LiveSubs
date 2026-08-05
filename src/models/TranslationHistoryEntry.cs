@@ -1,6 +1,6 @@
-using CsvHelper.Configuration.Attributes;
+﻿using CsvHelper.Configuration.Attributes;
 
-namespace LIveSubs.models
+namespace LiveSubs.models
 {
     public class TranslationHistoryEntry
     {

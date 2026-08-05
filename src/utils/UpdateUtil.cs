@@ -1,13 +1,14 @@
-using System.Net.Http;
+﻿using System.Net.Http;
 using System.Text.Json;
 
-namespace LIveSubs.utils
+namespace LiveSubs.utils
 {
     public static class UpdateUtil
     {
-       public const string GitHubRepoUrl = "https://github.com/Diva143V/LiveSubs";
-public const string GitHubReleasesUrl = "https://github.com/Diva143V/LiveSubs/releases";
-public const string GitHubLatestReleaseApi = "https://api.github.com/repos/Diva143V/LiveSubs/releases/latest";
+        public const string GitHubRepoUrl = "https://github.com/SakiRinn/LiveSubs";
+        public const string GitHubReleasesUrl = "https://github.com/SakiRinn/LiveSubs/releases";
+        public const string GitHubLatestReleaseApi = "https://api.github.com/repos/SakiRinn/LiveSubs/releases/latest";
+
         public static async Task<string> GetLatestVersion()
         {
             string apiUrl = GitHubLatestReleaseApi;
@@ -16,7 +17,7 @@ public const string GitHubLatestReleaseApi = "https://api.github.com/repos/Diva1
             {
                 Timeout = TimeSpan.FromSeconds(3)
             };
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("LiveCaptions-Translator");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("LiveSubs");
             var response = await client.GetStringAsync(apiUrl);
             using var doc = JsonDocument.Parse(response);
             var latestVersionRaw = doc.RootElement.GetProperty("tag_name").GetString();

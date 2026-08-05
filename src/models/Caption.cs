@@ -1,10 +1,10 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-using LIveSubs.utils;
+using LiveSubs.utils;
 
-namespace LIveSubs.models
+namespace LiveSubs.models
 {
     public class Caption : INotifyPropertyChanged
     {

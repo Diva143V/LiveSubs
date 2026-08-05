@@ -1,9 +1,9 @@
-<ui:FluentWindow
-    x:Class="LIveSubs.WelcomeWindow"
+﻿<ui:FluentWindow
+    x:Class="LiveSubs.WelcomeWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="clr-namespace:LIveSubs"
+    xmlns:local="clr-namespace:LiveSubs"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     Title="Getting Started"
@@ -41,13 +41,13 @@
                 HorizontalAlignment="Left"
                 FontSize="24"
                 FontWeight="Bold"
-                Text="Welcome to LiveSubs!"
+                Text="Welcome to LiveCaptions Translator!"
                 TextAlignment="Left" />
             <ui:TextBlock
                 Margin="20,10,20,10"
                 TextAlignment="Left"
                 TextWrapping="Wrap">
-                <Run Text="LiveSubs is based on Windows Live Captions." />
+                <Run Text="LiveCaptions Translator is based on Windows LiveCaptions." />
                 <Run Text="Before your first running, you need to configure it according to the following steps:&#x0A;" />
                 <Run Text="&#x0A;1. Open Windows LiveCaptions and follow the guide to download the necessary files for on-device speech recognition and language packs." />
                 <Run Text="&#x0A;2. Click the" />
@@ -56,15 +56,13 @@
                 <Run FontWeight="Bold" Text="&quot;Position &gt; Overlaid on screen&quot;" />
                 <Run Text=".&#x0A;3. Click the" />
                 <Run FontWeight="Bold" Text="&quot;Hide&quot;" />
-                <Run Text="button located in the setting page of LiveSubs to hide Windows Live Captions.&#x0A;" />
+                <Run Text="button located in the setting page of LiveCaptions Translator to hide Windows LiveCaptions.&#x0A;" />
                 <Run Text="&#x0A;The program has automatically navigated to the setting page and opened Windows LiveCaptions." />
                 <Run Text="After completing the configuration, you can switch back to the main page and enjoy real-time audio translation.&#x0A;" />
-                <Run Text="&#x0A;For more details, visit the LiveSubs wiki: " />
-<Hyperlink
-    NavigateUri="https://github.com/Diva143V/LiveSubs/wiki"
-    RequestNavigate="Hyperlink_RequestNavigate">
-    https://github.com/Diva143V/LiveSubs/wiki
-</Hyperlink>
+                <Run Text="&#x0A;For more details, visit our wiki: " />
+                <Hyperlink NavigateUri="https://github.com/SakiRinn/LiveSubs/wiki" RequestNavigate="Hyperlink_RequestNavigate">
+                    https://github.com/SakiRinn/LiveSubs/wiki
+                </Hyperlink>
                 <Run FontWeight="Bold" Text="&#x0A;&#x0A;Tip:" />
                 <Run Text="To change the" />
                 <Run FontWeight="DemiBold" TextDecorations="Underline" Text="Source Language" />

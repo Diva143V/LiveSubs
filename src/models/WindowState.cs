@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using LIveSubs.Utils;
+using LiveSubs.Utils;
 
-namespace LIveSubs.models
+namespace LiveSubs.models
 {
     public class MainWindowState : INotifyPropertyChanged
     {
@@ -11,6 +11,8 @@ namespace LIveSubs.models
         private bool topmost = true;
         private bool captionLogEnabled = false;
         private bool latencyShow = false;
+        private int originalFontSize = 15;
+        private int translatedFontSize = 18;
 
         public bool Topmost
         {
@@ -39,6 +41,24 @@ namespace LIveSubs.models
                 OnPropertyChanged("LatencyShow");
             }
         }
+        public int OriginalFontSize
+        {
+            get => originalFontSize;
+            set
+            {
+                originalFontSize = value;
+                OnPropertyChanged("OriginalFontSize");
+            }
+        }
+        public int TranslatedFontSize
+        {
+            get => translatedFontSize;
+            set
+            {
+                translatedFontSize = value;
+                OnPropertyChanged("TranslatedFontSize");
+            }
+        }
 
         public void OnPropertyChanged([CallerMemberName] string propName = "")
         {
@@ -52,11 +72,11 @@ namespace LIveSubs.models
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private int fontSize = 15;
-        private LIveSubs.Utils.Color fontColor = LIveSubs.Utils.Color.White;
+        private LiveSubs.Utils.Color fontColor = LiveSubs.Utils.Color.White;
         private FontBold fontBold = FontBold.None;
         private double fontStroke = 0.0;
 
-        private LIveSubs.Utils.Color backgroundColor = LIveSubs.Utils.Color.Black;
+        private LiveSubs.Utils.Color backgroundColor = LiveSubs.Utils.Color.Black;
         private int opacity = 150;
 
         public int FontSize
@@ -68,7 +88,7 @@ namespace LIveSubs.models
                 OnPropertyChanged("FontSize");
             }
         }
-        public LIveSubs.Utils.Color FontColor
+        public LiveSubs.Utils.Color FontColor
         {
             get => fontColor;
             set
@@ -95,7 +115,7 @@ namespace LIveSubs.models
                 OnPropertyChanged("FontStroke");
             }
         }
-        public LIveSubs.Utils.Color BackgroundColor
+        public LiveSubs.Utils.Color BackgroundColor
         {
             get => backgroundColor;
             set

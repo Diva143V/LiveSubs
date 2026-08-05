@@ -1,15 +1,15 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 
-using LIveSubs.models;
-using LIveSubs.utils;
+using LiveSubs.models;
+using LiveSubs.utils;
 using TextBlock = System.Windows.Controls.TextBlock;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public partial class HistoryPage : Page
     {
@@ -63,7 +63,7 @@ namespace LIveSubs
 
         private async void Delete_click(object sender, RoutedEventArgs e)
         {
-            var dialogHostContainer = (System.Windows.Application.Current.MainWindow as MainWindow)?.DialogHostContainer;
+            var dialogHostContainer = (Application.Current.MainWindow as MainWindow)?.DialogHostContainer;
 
             var dialog = new ContentDialog
             {
@@ -114,7 +114,7 @@ namespace LIveSubs
 
         private async void Export_click(object sender, RoutedEventArgs e)
         {
-            Microsoft.Win32.SaveFileDialog saveFileDialog = new Microsoft.Win32.SaveFileDialog
+            SaveFileDialog saveFileDialog = new SaveFileDialog
             {
                 Filter = "CSV (*.csv)|*.csv|All file (*.*)|*.*",
                 DefaultExt = ".csv",
@@ -131,7 +131,7 @@ namespace LIveSubs
                 }
                 catch (Exception ex)
                 {
-                    SnackbarHost.Show("Save Failed.", $"File saved failed: {ex.Message}", SnackbarType.Error);
+                    SnackbarHost.Show("Save Failed.", $"File saved faild:{ex.Message}", SnackbarType.Error);
                 }
             }
         }

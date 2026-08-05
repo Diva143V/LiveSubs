@@ -1,6 +1,6 @@
-using Wpf.Ui.Controls;
+﻿using Wpf.Ui.Controls;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     class SnackbarHost
     {

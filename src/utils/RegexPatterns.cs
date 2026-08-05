@@ -1,6 +1,6 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
-namespace LIveSubs.utils
+namespace LiveSubs.utils
 {
     public static partial class RegexPatterns
     {

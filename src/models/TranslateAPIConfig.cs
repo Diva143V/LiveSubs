@@ -1,8 +1,8 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
-namespace LIveSubs.models
+namespace LiveSubs.models
 {
     public class TranslateAPIConfig : INotifyPropertyChanged
     {
@@ -88,6 +88,17 @@ namespace LIveSubs.models
 
         private string apiUrl = "http://localhost:11434";
 
+        public int keep_alive = 600;
+        
+        public int Keep_alive
+        {
+            get => keep_alive;
+            set
+            {
+                keep_alive = value;
+                OnPropertyChanged("Keep_alive");
+            }
+        }
         public string ApiUrl
         {
             get => apiUrl;

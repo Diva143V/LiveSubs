@@ -1,8 +1,8 @@
-<Application
-    x:Class="LIveSubs.App"
+﻿<Application
+    x:Class="LiveSubs.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="clr-namespace:LIveSubs"
+    xmlns:local="clr-namespace:LiveSubs"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     ShutdownMode="OnMainWindowClose"
     StartupUri="windows\MainWindow.xaml">

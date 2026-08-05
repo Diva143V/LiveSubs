@@ -1,14 +1,13 @@
-using System.Collections.Concurrent;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Windows.Automation;
 
-using LIveSubs.apis;
-using LIveSubs.models;
-using LIveSubs.utils;
+using LiveSubs.apis;
+using LiveSubs.models;
+using LiveSubs.utils;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public static class Translator
     {
@@ -16,7 +15,7 @@ namespace LIveSubs
         private static Caption? caption = null;
         private static Setting? setting = null;
 
-        private static readonly ConcurrentQueue<string> pendingTextQueue = new();
+        private static readonly Queue<string> pendingTextQueue = new();
         private static readonly TranslationTaskQueue translationTaskQueue = new();
 
         public static AutomationElement? Window
@@ -171,8 +170,10 @@ namespace LIveSubs
                 }
 
                 // Translate
-                if (pendingTextQueue.TryDequeue(out var originalSnapshot))
+                if (pendingTextQueue.Count > 0)
                 {
+                    var originalSnapshot = pendingTextQueue.Dequeue();
+
                     if (LogOnlyFlag)
                     {
                         bool isOverwrite = await IsOverwrite(originalSnapshot);
@@ -185,7 +186,7 @@ namespace LIveSubs
                     }
                 }
 
-                await Task.Delay(40);
+                Thread.Sleep(40);
             }
         }
 
@@ -224,8 +225,8 @@ namespace LIveSubs
 
                 // If the original sentence is a complete sentence, choke for better visual experience.
                 if (isChoke)
-                    await Task.Delay(720);
-                await Task.Delay(40);
+                    Thread.Sleep(720);
+                Thread.Sleep(40);
             }
         }
 
@@ -284,9 +285,6 @@ namespace LIveSubs
 
             try
             {
-                if (Setting != null && !Setting.EnableTranslationHistory)
-                    return;
-
                 if (isOverwrite)
                     await SQLiteHistoryLogger.DeleteLastTranslation(token);
                 await SQLiteHistoryLogger.LogTranslation(originalText, translatedText, targetLanguage, apiName);
@@ -307,9 +305,6 @@ namespace LIveSubs
         {
             try
             {
-                if (Setting != null && !Setting.EnableTranslationHistory)
-                    return;
-
                 if (isOverwrite)
                     await SQLiteHistoryLogger.DeleteLastTranslation(token);
                 await SQLiteHistoryLogger.LogTranslation(originalText, "N/A", "N/A", "LogOnly");

@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public class StrokeDecorator : Decorator
     {
@@ -12,7 +12,7 @@ namespace LIveSubs
             nameof(Stroke),
             typeof(System.Windows.Media.Brush),
             typeof(StrokeDecorator),
-            new FrameworkPropertyMetadata(System.Windows.Media.Brushes.Black, FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(Brushes.Black, FrameworkPropertyMetadataOptions.AffectsRender));
 
         public static readonly DependencyProperty StrokeThicknessProperty = DependencyProperty.Register(
             nameof(StrokeThickness),
@@ -57,7 +57,7 @@ namespace LIveSubs
                 return;
             }
 
-            var pen = new System.Windows.Media.Pen(Stroke, StrokeThickness)
+            var pen = new Pen(Stroke, StrokeThickness)
             {
                 DashCap = PenLineCap.Round,
                 EndLineCap = PenLineCap.Round,
@@ -100,9 +100,9 @@ namespace LIveSubs
                     pos += len;
                 }
 
-                var geometry = formattedText.BuildGeometry(new System.Windows.Point(0, 0));
+                var geometry = formattedText.BuildGeometry(new Point(0, 0));
                 drawingContext.DrawGeometry(null, pen, geometry);
-                drawingContext.DrawText(formattedText, new System.Windows.Point(0, 0));
+                drawingContext.DrawText(formattedText, new Point(0, 0));
             }
             else
             {
@@ -124,9 +124,9 @@ namespace LIveSubs
                 if (textBlock.TextWrapping == TextWrapping.NoWrap)
                     formattedText.MaxLineCount = 1;
 
-                var geometry = formattedText.BuildGeometry(new System.Windows.Point(0, 0));
+                var geometry = formattedText.BuildGeometry(new Point(0, 0));
                 drawingContext.DrawGeometry(null, pen, geometry);
-                drawingContext.DrawText(formattedText, new System.Windows.Point(0, 0));
+                drawingContext.DrawText(formattedText, new Point(0, 0));
             }
         }
 

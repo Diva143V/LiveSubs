@@ -1,14 +1,10 @@
-using System.ComponentModel;
-using System.Diagnostics;
-using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Threading;
+using System.Windows.Input;
 
-using LIveSubs.utils;
+using LiveSubs.Utils;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public partial class CaptionPage : Page
     {
@@ -16,12 +12,6 @@ namespace LIveSubs
 
         private static CaptionPage instance;
         public static CaptionPage Instance => instance;
-
-        // Status indicator brushes
-        private static readonly SolidColorBrush GreenBrush = new(System.Windows.Media.Color.FromRgb(76, 175, 80));   // Connected
-        private static readonly SolidColorBrush YellowBrush = new(System.Windows.Media.Color.FromRgb(255, 193, 7));  // Translating
-        private static readonly SolidColorBrush RedBrush = new(System.Windows.Media.Color.FromRgb(244, 67, 54));     // Error
-        private static readonly SolidColorBrush GrayBrush = new(System.Windows.Media.Color.FromRgb(158, 158, 158));  // Paused
 
         public CaptionPage()
         {
@@ -33,16 +23,14 @@ namespace LIveSubs
             {
                 AutoHeight();
                 (App.Current.MainWindow as MainWindow).CaptionLogButton.Visibility = Visibility.Visible;
-                Translator.Caption.PropertyChanged += TranslatedChanged;
-                UpdateStatusBar();
             };
             Unloaded += (s, e) =>
             {
                 (App.Current.MainWindow as MainWindow).CaptionLogButton.Visibility = Visibility.Collapsed;
-                Translator.Caption.PropertyChanged -= TranslatedChanged;
             };
 
             CollapseTranslatedCaption(Translator.Setting.MainWindow.CaptionLogEnabled);
+            ApplyFontSizes();
         }
 
         private async void TextBlock_MouseLeftButtonDown(object sender, RoutedEventArgs e)
@@ -51,7 +39,7 @@ namespace LIveSubs
             {
                 try
                 {
-                    System.Windows.Clipboard.SetText(textBlock.Text);
+                    Clipboard.SetText(textBlock.Text);
                     SnackbarHost.Show("Copied.", textBlock.Text, SnackbarType.Info, 100);
                 }
                 catch
@@ -62,70 +50,36 @@ namespace LIveSubs
             }
         }
 
-        private void TranslatedChanged(object sender, PropertyChangedEventArgs e)
+        private void ApplyFontSizes()
         {
-            if (e.PropertyName == nameof(Translator.Caption.DisplayTranslatedCaption))
-            {
-                if (Encoding.UTF8.GetByteCount(Translator.Caption.DisplayTranslatedCaption) >= TextUtil.LONG_THRESHOLD)
-                {
-                    Dispatcher.BeginInvoke(new Action(() =>
-                    {
-                        this.TranslatedCaption.FontSize = 15;
-                    }), DispatcherPriority.Background);
-                }
-                else
-                {
-                    Dispatcher.BeginInvoke(new Action(() =>
-                    {
-                        this.TranslatedCaption.FontSize = 18;
-                    }), DispatcherPriority.Background);
-                }
-
-                // Update status bar when translation changes
-                Dispatcher.BeginInvoke(new Action(UpdateStatusBar), DispatcherPriority.Background);
-            }
+            OriginalCaption.FontSize = Translator.Setting.MainWindow.OriginalFontSize;
+            TranslatedCaption.FontSize = Translator.Setting.MainWindow.TranslatedFontSize;
         }
 
-        private void UpdateStatusBar()
+        private void OriginalCard_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
-            try
-            {
-                // Show API name
-                StatusApiName.Text = Translator.Setting?.ApiName ?? "Unknown";
+            if (Keyboard.Modifiers != ModifierKeys.Control)
+                return;
+            Translator.Setting.MainWindow.OriginalFontSize =
+                AdjustFontSize(Translator.Setting.MainWindow.OriginalFontSize, e.Delta);
+            ApplyFontSizes();
+            e.Handled = true;
+        }
 
-                // Determine status color
-                string translatedText = Translator.Caption?.DisplayTranslatedCaption ?? "";
+        private void TranslatedCard_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+        {
+            if (Keyboard.Modifiers != ModifierKeys.Control)
+                return;
+            Translator.Setting.MainWindow.TranslatedFontSize =
+                AdjustFontSize(Translator.Setting.MainWindow.TranslatedFontSize, e.Delta);
+            ApplyFontSizes();
+            e.Handled = true;
+        }
 
-                if (Translator.LogOnlyFlag)
-                {
-                    StatusIndicator.Fill = GrayBrush;
-                    StatusLatency.Text = "⏸ Paused";
-                }
-                else if (translatedText.Contains("[ERROR]"))
-                {
-                    StatusIndicator.Fill = RedBrush;
-                    StatusLatency.Text = "⚠ Error";
-                }
-                else if (translatedText.Contains("[WARNING]"))
-                {
-                    StatusIndicator.Fill = YellowBrush;
-                    StatusLatency.Text = "⚠ Warning";
-                }
-                else if (string.IsNullOrEmpty(translatedText))
-                {
-                    StatusIndicator.Fill = YellowBrush;
-                    StatusLatency.Text = "Waiting...";
-                }
-                else
-                {
-                    StatusIndicator.Fill = GreenBrush;
-                    StatusLatency.Text = "● Active";
-                }
-            }
-            catch
-            {
-                // Ignore status bar update errors
-            }
+        private static int AdjustFontSize(int current, int wheelDelta)
+        {
+            int next = current + (wheelDelta > 0 ? StyleConsts.DELTA_FONT_SIZE : -StyleConsts.DELTA_FONT_SIZE);
+            return Math.Clamp(next, StyleConsts.MIN_FONT_SIZE, StyleConsts.MAX_FONT_SIZE);
         }
 
         public void CollapseTranslatedCaption(bool isCollapsed)
@@ -136,13 +90,11 @@ namespace LIveSubs
             {
                 TranslatedCaption_Row.Height = (GridLength)converter.ConvertFromString("Auto");
                 LogCards.Visibility = Visibility.Visible;
-                StatusBar.Visibility = Visibility.Collapsed;
             }
             else
             {
                 TranslatedCaption_Row.Height = (GridLength)converter.ConvertFromString("*");
                 LogCards.Visibility = Visibility.Collapsed;
-                StatusBar.Visibility = Visibility.Visible;
             }
         }
 

@@ -1,13 +1,13 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows;
 
-using LIveSubs.apis;
+using LiveSubs.apis;
 
-namespace LIveSubs.models
+namespace LiveSubs.models
 {
     public class Setting : INotifyPropertyChanged
     {
@@ -20,7 +20,6 @@ namespace LIveSubs.models
         private int numContexts = 2;
         private int displaySentences = 1;
         private bool contextAware = false;
-        private bool enableTranslationHistory = false;
 
         private string apiName;
         private string targetLanguage;
@@ -69,16 +68,6 @@ namespace LIveSubs.models
             {
                 contextAware = value;
                 OnPropertyChanged("ContextAware");
-            }
-        }
-
-        public bool EnableTranslationHistory
-        {
-            get => enableTranslationHistory;
-            set
-            {
-                enableTranslationHistory = value;
-                OnPropertyChanged("EnableTranslationHistory");
             }
         }
 
@@ -231,18 +220,9 @@ namespace LIveSubs.models
             };
         }
 
-        private static string GetSettingsPath()
-        {
-            string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            string appFolder = Path.Combine(appData, "LiveSubs");
-            if (!Directory.Exists(appFolder))
-                Directory.CreateDirectory(appFolder);
-            return Path.Combine(appFolder, FILENAME);
-        }
-
         public static Setting Load()
         {
-            string jsonPath = GetSettingsPath();
+            string jsonPath = Path.Combine(Directory.GetCurrentDirectory(), FILENAME);
             try
             {
                 return Load(jsonPath);
@@ -280,7 +260,7 @@ namespace LIveSubs.models
             {
                 if (setting.Configs.ContainsKey(key))
                     continue;
-                var configType = Type.GetType($"LIveSubs.models.{key}Config");
+                var configType = Type.GetType($"LiveSubs.models.{key}Config");
                 if (configType != null && typeof(TranslateAPIConfig).IsAssignableFrom(configType))
                     setting.Configs[key] = [(TranslateAPIConfig)Activator.CreateInstance(configType)];
                 else
@@ -299,7 +279,7 @@ namespace LIveSubs.models
 
         public void Save()
         {
-            Save(GetSettingsPath());
+            Save(FILENAME);
         }
 
         public void Save(string jsonPath)
@@ -323,7 +303,7 @@ namespace LIveSubs.models
 
         public static bool IsConfigExist()
         {
-            string jsonPath = GetSettingsPath();
+            string jsonPath = Path.Combine(Directory.GetCurrentDirectory(), FILENAME);
             return File.Exists(jsonPath);
         }
     }

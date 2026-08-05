@@ -1,6 +1,6 @@
-using System.Text;
+﻿using System.Text;
 
-namespace LIveSubs.utils
+namespace LiveSubs.utils
 {
     public static class TextUtil
     {

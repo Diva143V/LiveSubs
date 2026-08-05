@@ -1,6 +1,6 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 
-namespace LIveSubs.apis
+namespace LiveSubs.apis
 {
     public static class WindowsAPI
     {

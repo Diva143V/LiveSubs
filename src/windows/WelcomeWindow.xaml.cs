@@ -1,10 +1,10 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Diagnostics;
 using System.Windows.Navigation;
 using Wpf.Ui.Controls;
 using Wpf.Ui.Appearance;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public partial class WelcomeWindow : FluentWindow
     {

@@ -8,26 +8,26 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Wpf.Ui.Controls;
 
-using LIveSubs.apis;
-using LIveSubs.Utils;
+using LiveSubs.apis;
+using LiveSubs.Utils;
 using Button = Wpf.Ui.Controls.Button;
 using Color = System.Windows.Media.Color;
-using ColorEnum = LIveSubs.Utils.Color;
+using ColorEnum = LiveSubs.Utils.Color;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public partial class OverlayWindow : Window
     {
         private readonly Dictionary<ColorEnum, SolidColorBrush> colorMap = new()
         {
-            {ColorEnum.White, System.Windows.Media.Brushes.White},
-            {ColorEnum.Yellow, System.Windows.Media.Brushes.Yellow},
-            {ColorEnum.LimeGreen, System.Windows.Media.Brushes.LimeGreen},
-            {ColorEnum.Aqua, System.Windows.Media.Brushes.Aqua},
-            {ColorEnum.Blue, System.Windows.Media.Brushes.Blue},
-            {ColorEnum.DeepPink, System.Windows.Media.Brushes.DeepPink},
-            {ColorEnum.Red, System.Windows.Media.Brushes.Red},
-            {ColorEnum.Black, System.Windows.Media.Brushes.Black},
+            {ColorEnum.White, Brushes.White},
+            {ColorEnum.Yellow, Brushes.Yellow},
+            {ColorEnum.LimeGreen, Brushes.LimeGreen},
+            {ColorEnum.Aqua, Brushes.Aqua},
+            {ColorEnum.Blue, Brushes.Blue},
+            {ColorEnum.DeepPink, Brushes.DeepPink},
+            {ColorEnum.Red, Brushes.Red},
+            {ColorEnum.Black, Brushes.Black},
         };
         private CaptionVisible onlyMode = CaptionVisible.Both;
 
@@ -77,6 +77,7 @@ namespace LIveSubs
         private void TopThumb_OnDragDelta(object sender, DragDeltaEventArgs e)
         {
             double newHeight = this.Height - e.VerticalChange;
+
             if (newHeight >= this.MinHeight)
             {
                 this.Top += e.VerticalChange;
@@ -87,13 +88,17 @@ namespace LIveSubs
         private void BottomThumb_OnDragDelta(object sender, DragDeltaEventArgs e)
         {
             double newHeight = this.Height + e.VerticalChange;
+
             if (newHeight >= this.MinHeight)
+            {
                 this.Height = newHeight;
+            }
         }
 
         private void LeftThumb_OnDragDelta(object sender, DragDeltaEventArgs e)
         {
             double newWidth = this.Width - e.HorizontalChange;
+
             if (newWidth >= this.MinWidth)
             {
                 this.Left += e.HorizontalChange;
@@ -104,8 +109,11 @@ namespace LIveSubs
         private void RightThumb_OnDragDelta(object sender, DragDeltaEventArgs e)
         {
             double newWidth = this.Width + e.HorizontalChange;
+
             if (newWidth >= this.MinWidth)
+            {
                 this.Width = newWidth;
+            }
         }
 
         private void TopLeftThumb_OnDragDelta(object sender, DragDeltaEventArgs e)
@@ -144,7 +152,7 @@ namespace LIveSubs
 
         private void Window_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
         {
-            ControlPanel.Visibility = Visibility.Collapsed;
+            ControlPanel.Visibility = Visibility.Hidden;
         }
 
         private void FontIncrease_Click(object sender, RoutedEventArgs e)
@@ -241,6 +249,7 @@ namespace LIveSubs
             if (Translator.Setting.OverlayWindow.BackgroundColor > ColorEnum.Black)
                 Translator.Setting.OverlayWindow.BackgroundColor = ColorEnum.White;
             BorderBackground.Background = colorMap[Translator.Setting.OverlayWindow.BackgroundColor];
+
             BorderBackground.Opacity = Translator.Setting.OverlayWindow.Opacity;
             ApplyBackgroundOpacity();
         }
@@ -252,16 +261,19 @@ namespace LIveSubs
 
             if (onlyMode == CaptionVisible.SubtitleOnly)
             {
+                // (0) Subtitle + Translation
                 symbolIcon.Symbol = SymbolRegular.PanelBottom20;
                 OnlyMode = CaptionVisible.Both;
             }
             else if (onlyMode == CaptionVisible.Both)
             {
+                // (1) Translation Only
                 symbolIcon.Symbol = SymbolRegular.PanelTopExpand20;
                 OnlyMode = CaptionVisible.TranslationOnly;
             }
             else
             {
+                // (2) Subtitle Only
                 symbolIcon.Symbol = SymbolRegular.PanelTopContract20;
                 OnlyMode = CaptionVisible.SubtitleOnly;
             }
@@ -295,17 +307,31 @@ namespace LIveSubs
         {
             if (onlyMode == CaptionVisible.TranslationOnly)
             {
+                // (1) Translation Only
                 OriginalCaptionCard.Visibility = Visibility.Collapsed;
+                this.MinHeight -= StyleConsts.DELTA_OVERLAY_HEIGHT;
+                this.Height -= StyleConsts.DELTA_OVERLAY_HEIGHT;
+                this.Top += StyleConsts.DELTA_OVERLAY_HEIGHT;
             }
-            else if (onlyMode == CaptionVisible.SubtitleOnly)
+            if (onlyMode == CaptionVisible.SubtitleOnly)
             {
+                // restore
                 OriginalCaptionCard.Visibility = Visibility.Visible;
+                this.Top -= StyleConsts.DELTA_OVERLAY_HEIGHT;
+                this.Height += StyleConsts.DELTA_OVERLAY_HEIGHT;
+                this.MinHeight += StyleConsts.DELTA_OVERLAY_HEIGHT;
+
+                // (2) Subtitle Only
                 TranslatedCaptionCard.Visibility = Visibility.Collapsed;
+                this.MinHeight -= StyleConsts.DELTA_OVERLAY_HEIGHT;
+                this.Height -= StyleConsts.DELTA_OVERLAY_HEIGHT;
             }
             else if (onlyMode == CaptionVisible.Both)
             {
+                // restore
                 TranslatedCaptionCard.Visibility = Visibility.Visible;
-                OriginalCaptionCard.Visibility = Visibility.Visible;
+                this.Height += StyleConsts.DELTA_OVERLAY_HEIGHT;
+                this.MinHeight += StyleConsts.DELTA_OVERLAY_HEIGHT;
             }
         }
 
@@ -334,6 +360,7 @@ namespace LIveSubs
         private void UpdateTranslationColor(SolidColorBrush brush)
         {
             var color = brush.Color;
+
             double target = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B > 127 ? 0 : 255;
             byte r = (byte)Math.Clamp(color.R + (target - color.R) * 0.3, 0, 255);
             byte g = (byte)Math.Clamp(color.G + (target - color.G) * 0.4, 0, 255);

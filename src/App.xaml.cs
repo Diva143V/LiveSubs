@@ -1,8 +1,8 @@
 using System.Windows;
 
-using LIveSubs.utils;
+using LiveSubs.utils;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public partial class App : System.Windows.Application
     {

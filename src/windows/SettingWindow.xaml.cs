@@ -5,13 +5,13 @@ using System.Windows.Media;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 
-using LIveSubs.apis;
-using LIveSubs.models;
+using LiveSubs.apis;
+using LiveSubs.models;
 using Button = Wpf.Ui.Controls.Button;
 using TextBlock = Wpf.Ui.Controls.TextBlock;
 using ComboBox = System.Windows.Controls.ComboBox;
 
-namespace LIveSubs
+namespace LiveSubs
 {
     public partial class SettingWindow : FluentWindow
     {
@@ -56,7 +56,7 @@ namespace LIveSubs
                 var configs = Translator.Setting.Configs[apiName];
                 var configIndex = Translator.Setting.ConfigIndices[apiName];
 
-                var type = Type.GetType($"LIveSubs.models.{apiName}Config");
+                var type = Type.GetType($"LiveSubs.models.{apiName}Config");
                 var config = Activator.CreateInstance(type) as TranslateAPIConfig;
                 configs.Insert(configIndex + 1, config);
                 SwitchConfig(apiName, configIndex + 1);
@@ -137,14 +137,15 @@ namespace LIveSubs
         }
 
         private void LMStudioAPIUrlInfo_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
-{
-    LMStudioAPIUrlInfoFlyout.Show();
-}
+        {
+            LMStudioAPIUrlInfoFlyout.Show();
+        }
 
-private void LMStudioAPIUrlInfo_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
-{
-    LMStudioAPIUrlInfoFlyout.Hide();
-}
+        private void LMStudioAPIUrlInfo_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            LMStudioAPIUrlInfoFlyout.Hide();
+        }
+
         private async void LoadModelsButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button button && button.Tag is string apiName && apiName == "LMStudio")
@@ -212,7 +213,7 @@ private void LMStudioAPIUrlInfo_MouseLeave(object sender, System.Windows.Input.M
         {
             if (currentSelected != null)
                 currentSelected.Background = new SolidColorBrush(Colors.Transparent);
-            button.Background = (System.Windows.Media.Brush)FindResource("ControlFillColorSecondaryBrush");
+            button.Background = (Brush)FindResource("ControlFillColorSecondaryBrush");
             currentSelected = button;
         }
     }

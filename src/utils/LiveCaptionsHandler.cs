@@ -1,9 +1,9 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Windows.Automation;
 
-using LIveSubs.apis;
+using LiveSubs.apis;
 
-namespace LIveSubs.utils
+namespace LiveSubs.utils
 {
     public static class LiveCaptionsHandler
     {

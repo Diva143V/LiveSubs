@@ -1,4 +1,4 @@
-namespace LIveSubs.Utils
+﻿namespace LiveSubs.Utils
 {
     public enum FontBold
     {

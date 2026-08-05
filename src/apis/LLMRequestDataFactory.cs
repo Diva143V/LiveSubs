@@ -1,8 +1,8 @@
-using System.Collections.Specialized;
+﻿using System.Collections.Specialized;
 
-using LIveSubs.models;
+using LiveSubs.models;
 
-namespace LIveSubs.apis
+namespace LiveSubs.apis
 {
     public static class LLMRequestDataFactory
     {
